@@ -44,8 +44,8 @@ Done, Ready (spec ready to prompt), Next, Later, Idea.
 | # | EPIC | Status | Notes |
 |---|------|--------|-------|
 | 0 | Data refresh | Done (22 Dec 2026) | Current day rate, costs, VAT, SEG. See DATA_NOTES.md |
-| 1 | v0.1 core wizard | Ready | BASE44_V01_STARTER.md |
-| 2 | Region gap check | Next | 43 postcode areas use banded estimates. Replace with checked values (see EPIC 12) |
+| 1 | v0.1 core wizard | Ready | BASE44_V01_STARTER.md, revised 22 Dec 2026. The self use cap (DATA_NOTES.md, decision 5) is still open |
+| 2 | Region gap check | Next | 43 postcode areas use banded estimates and the other 78 have no recorded source. Check all 121 against PVGIS (see EPIC 12) |
 | 3 | Usability test round | Next | Test v0.1 with real homeowners before promoting. Tool to be decided |
 | 4 | 25 year return chart | Later | Add optional panel degradation and an energy price rise toggle |
 | 5 | AI chat on results | Later | Use Base44's built in AI integration, not a separate proxy. Pass all inputs and results as context. Quick question chips |
@@ -57,7 +57,7 @@ Done, Ready (spec ready to prompt), Next, Later, Idea.
 | 11 | Best export rate | Later | Uses premium rates and conditions in suppliers.csv to show the best tariff for the user |
 | 12 | Live data agents | Idea, high value | See spec below |
 | 13 | VAT deadline banner | Later | Show until 31 Mar 2027 that VAT of 5% applies from 1 April 2027. Remove or update after |
-| 14 | Incentives page | Later | Warm Homes Plan and similar. Information only, no eligibility promises |
+| 14 | Incentives page | Next | Suggested straight after v0.1, because the Warm Homes loans are now open. Information only, no eligibility promises. Check FCA financial promotion rules first |
 | 15 | Accounts and saved results | Idea | Needs the database |
 
 ## EPIC 12 spec: live data agents

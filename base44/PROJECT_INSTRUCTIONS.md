@@ -67,4 +67,4 @@ If EV charging is selected, base usage is multiplied by the factor in assumption
 |---------|--------|------|
 | Streamlit (legacy) | Live in repo | Original single page app, 80+ iterations |
 | Data refresh | Done 22 Dec 2026 | EPIC 0. Current day rate, costs, VAT, SEG rates. See DATA_NOTES.md |
-| v0.1 Base44 | Not started | Core four step calculator |
+| v0.1 Base44 | Prompt ready 22 Dec 2026, not yet built | Core four step calculator |
