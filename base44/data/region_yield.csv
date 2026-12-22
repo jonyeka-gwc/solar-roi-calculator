@@ -1,0 +1,122 @@
+prefix,region,yield,confidence
+AB,North Scotland,850,existing_repo_value
+AL,Hertfordshire (St Albans),1050,banded_estimate_unverified
+B,Midlands,1000,existing_repo_value
+BA,South West (Bath),1100,banded_estimate_unverified
+BB,North West (Blackburn),950,existing_repo_value
+BD,Yorkshire (Bradford),950,banded_estimate_unverified
+BH,South West (Bournemouth),1100,banded_estimate_unverified
+BL,North West (Bolton),950,existing_repo_value
+BN,South East,1050,existing_repo_value
+BR,Greater London (Bromley),1075,existing_repo_value
+BS,South West,1100,existing_repo_value
+BT,Northern Ireland,900,banded_estimate_unverified
+CA,Cumbria (Carlisle),925,existing_repo_value
+CB,East of England (Cambridge),1050,banded_estimate_unverified
+CF,South Wales (Cardiff),1050,banded_estimate_unverified
+CH,Merseyside / Cheshire West,950,existing_repo_value
+CM,Essex (Chelmsford),1050,banded_estimate_unverified
+CO,Essex (Colchester),1050,banded_estimate_unverified
+CR,Greater London (Croydon),1075,existing_repo_value
+CT,South East,1050,existing_repo_value
+CV,Midlands,1000,existing_repo_value
+CW,Cheshire (Crewe/Nantwich),950,existing_repo_value
+DA,Greater London (Dartford),1075,existing_repo_value
+DD,North Scotland,850,existing_repo_value
+DE,Midlands,1000,existing_repo_value
+DG,South Scotland,925,existing_repo_value
+DH,North East (Durham),950,banded_estimate_unverified
+DL,North East,950,existing_repo_value
+DN,Yorkshire Border (Doncaster),950,existing_repo_value
+DT,South West (Dorchester),1100,banded_estimate_unverified
+DY,Midlands (Dudley),1000,banded_estimate_unverified
+E,London East,1075,existing_repo_value
+EC,Central London (East Central),1075,existing_repo_value
+EH,Scotland East,900,existing_repo_value
+EN,Greater London (Enfield),1075,existing_repo_value
+EX,South West,1100,existing_repo_value
+FK,Central Scotland,900,existing_repo_value
+FY,North West (Blackpool),950,existing_repo_value
+G,Scotland West,900,existing_repo_value
+GL,South West / Midlands (Gloucester),1050,banded_estimate_unverified
+GU,South East,1050,existing_repo_value
+HA,Greater London (Harrow),1075,existing_repo_value
+HD,Yorkshire Border (Huddersfield),950,existing_repo_value
+HG,Yorkshire (Harrogate),950,banded_estimate_unverified
+HP,South East,1050,existing_repo_value
+HR,Midlands (Hereford),1000,banded_estimate_unverified
+HS,Outer Hebrides,850,banded_estimate_unverified
+HU,Yorkshire (Hull),950,banded_estimate_unverified
+HX,Yorkshire Border (Halifax),950,existing_repo_value
+IG,Greater London (Ilford),1075,existing_repo_value
+IP,East of England (Ipswich),1050,banded_estimate_unverified
+IV,North Scotland (Inverness),850,banded_estimate_unverified
+KA,Scotland West,900,existing_repo_value
+KT,Greater London (Kingston),1075,existing_repo_value
+KW,North Scotland (Caithness),850,banded_estimate_unverified
+KY,Scotland East,900,existing_repo_value
+L,Merseyside (Liverpool),950,existing_repo_value
+LA,North West (Lancaster / South Cumbria),940,existing_repo_value
+LD,Mid Wales (Llandrindod),1000,banded_estimate_unverified
+LE,Midlands,1000,existing_repo_value
+LL,North Wales (Llandudno),950,banded_estimate_unverified
+LN,East Midlands (Lincoln),1000,banded_estimate_unverified
+LS,Yorkshire (Leeds),950,banded_estimate_unverified
+LU,South East (Luton),1050,banded_estimate_unverified
+M,Greater Manchester,950,existing_repo_value
+ME,South East,1050,existing_repo_value
+MK,South East (Milton Keynes),1050,banded_estimate_unverified
+ML,Scotland West (Motherwell),900,banded_estimate_unverified
+N,London North,1075,existing_repo_value
+NE,North East,950,existing_repo_value
+NG,Midlands,1000,existing_repo_value
+NN,Midlands (Northampton),1000,banded_estimate_unverified
+NP,South Wales (Newport),1050,banded_estimate_unverified
+NR,East of England (Norwich),1000,banded_estimate_unverified
+NW,London North West,1075,existing_repo_value
+OL,Greater Manchester,950,existing_repo_value
+OX,South East,1050,existing_repo_value
+PA,Scotland West (Paisley),900,banded_estimate_unverified
+PE,East of England (Peterborough),1000,banded_estimate_unverified
+PH,Scotland East (Perth),900,banded_estimate_unverified
+PL,South West,1100,existing_repo_value
+PO,South East,1050,existing_repo_value
+PR,North West (Preston),950,existing_repo_value
+RG,South East,1050,existing_repo_value
+RH,South East,1050,existing_repo_value
+RM,Greater London (Romford),1075,existing_repo_value
+S,Yorkshire (Sheffield),950,banded_estimate_unverified
+SA,South Wales (Swansea),1050,banded_estimate_unverified
+SE,London South East,1075,existing_repo_value
+SG,Hertfordshire (Stevenage),1050,banded_estimate_unverified
+SK,Greater Manchester / Cheshire East,950,existing_repo_value
+SL,South East,1050,existing_repo_value
+SM,Greater London (Sutton),1075,existing_repo_value
+SN,South West,1100,existing_repo_value
+SO,South East,1050,existing_repo_value
+SP,South West,1100,existing_repo_value
+SR,North East,950,existing_repo_value
+SS,Essex (Southend),1050,banded_estimate_unverified
+ST,Midlands,1000,existing_repo_value
+SW,London South West,1075,existing_repo_value
+SY,Midlands,1000,existing_repo_value
+TA,South West,1100,existing_repo_value
+TD,South Scotland,925,existing_repo_value
+TF,Midlands (Telford),1000,banded_estimate_unverified
+TN,South East (Tonbridge),1050,banded_estimate_unverified
+TQ,South West,1100,existing_repo_value
+TR,South West,1100,existing_repo_value
+TS,North East,950,existing_repo_value
+TW,Greater London (Twickenham),1075,existing_repo_value
+UB,Greater London (Uxbridge),1075,existing_repo_value
+W,London West,1075,existing_repo_value
+WA,North West (Warrington),950,existing_repo_value
+WC,Central London (West Central),1075,existing_repo_value
+WD,Greater London (Watford),1075,existing_repo_value
+WF,Yorkshire (Wakefield),950,banded_estimate_unverified
+WN,North West (Wigan),950,existing_repo_value
+WR,Midlands (Worcester),1000,banded_estimate_unverified
+WS,Midlands,1000,existing_repo_value
+WV,Midlands,1000,existing_repo_value
+YO,Yorkshire (York),950,banded_estimate_unverified
+ZE,Shetland,850,banded_estimate_unverified

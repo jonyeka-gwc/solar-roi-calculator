@@ -1,0 +1,12 @@
+supplier,seg_rate,tariff,open_rate,premium_rate,premium_conditions,notes,as_of,source,confidence
+Octopus Energy,12,Outgoing Octopus,4.1,23,"Intelligent Octopus Flux: solar plus any battery, time of use export 4pm to 7pm, rate varies",Customers with solar,2026-12-22,"Which? Apr 2026; Heatable 16 Nov 2026",medium
+British Gas,12,Export & Earn Plus,3.0,,,Customers with systems up to 15kW. Which? listed 15.1p in April 2026,2026-12-22,"Heatable 16 Nov 2026; Which? Apr 2026",medium
+EDF,13,Export 12m,3.0,18,"Export Exclusive 12m: EDF customers with solar and or battery installed through EDF",Customers. Which? listed 15p in April 2026,2026-12-22,"Heatable 16 Nov 2026; Which? Apr 2026",medium
+E.ON Next,13,Next Export Exclusive v3,,17.5,"Next Export Premium v3: solar or battery installed by E.ON after 10 Nov 2025",Customers with up to 15kW,2026-12-22,"Which? Apr 2026; Heatable 16 Nov 2026",medium
+OVO Energy,4,OVO SEG,4,20,"SEG Install Exclusive: solar and battery bought through OVO (15p if solar only)","12p for OVO Beyond customers",2026-12-22,"Which? Apr 2026",medium
+Scottish Power,12,SmartGen Premium,6,15,"SmartGen Premium Plus: solar or battery installed through Scottish Power","Customers. SmartGen pays 6p to anyone",2026-12-22,"Which? Apr 2026; Heatable 16 Nov 2026",high
+Good Energy,12,Solar Savings,,25,"Solar Savings Exclusive: Good Energy customer with solar and battery installed by Good Energy Solar",Customers. Which? listed 15p in April 2026,2026-12-22,"Heatable 16 Nov 2026; Which? Apr 2026",medium
+So Energy,4.5,So Export Flex,4.5,20,"So Bright: solar and battery installed through So",Open to anyone,2026-12-22,"Which? Apr 2026",medium
+Utility Warehouse,2,UW SEG Standard,2,8,"Bundle tariff: customers taking two or more extra services",Open to anyone,2026-12-22,"Which? Apr 2026; Heatable 16 Nov 2026",medium
+Utilita,3,Utilita SEG,3,,,Open to anyone,2026-12-22,"Which? Apr 2026; Heatable 16 Nov 2026",medium
+Other / Don't know,4,Typical open rate,4,,,"Most suppliers pay 3p to 4.5p to anyone. Check your supplier",2026-12-22,"Which? Apr 2026",medium

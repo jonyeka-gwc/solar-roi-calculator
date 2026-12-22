@@ -1,0 +1,9 @@
+direction,factor,percent_of_optimal,notes
+South,1.00,100,Optimal for the UK
+South-East,0.95,95,Strong morning sun with minimal loss
+South-West,0.95,95,Strong afternoon sun with minimal loss
+East,0.85,85,Morning generation only
+West,0.85,85,Afternoon generation only
+North-East,0.70,70,Consider microinverters or optimisers
+North-West,0.70,70,Consider microinverters or optimisers
+North,0.60,60,Poor without optimiser technology

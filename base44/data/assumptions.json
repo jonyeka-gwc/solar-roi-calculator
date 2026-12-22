@@ -1,0 +1,136 @@
+{
+  "_meta": {
+    "schema_version": 1,
+    "purpose": "Market and cost assumptions for the Solar ROI Calculator. Every value carries a source, an as_of date, a next_review date and a confidence rating so that data agents can refresh it later and the app can show when figures were last checked.",
+    "as_of": "2026-12-22",
+    "currency": "GBP",
+    "confidence_scale": "high = official source or two sources agree; medium = one source or sources partly disagree; low = indicative only, verify before relying on it; model = our own modelling assumption, not market data"
+  },
+
+  "market": {
+    "day_rate_p_per_kwh": {
+      "value": 32.69,
+      "display_default": 32.7,
+      "unit": "p/kWh",
+      "meaning": "Default price of electricity bought from the grid, used to value self used solar. Users can overwrite it with the rate from their own bill.",
+      "note": "Ofgem price cap average unit rate for a standard variable tariff paid by direct debit, 1 January to 31 March 2027, excluding VAT. VAT on domestic electricity is removed until 30 June 2027, so this is also the price paid. From 1 July 2027 VAT returns at 5%.",
+      "source_url": "https://www.ofgem.gov.uk/publications/changes-energy-price-cap-between-1-january-and-31-march-2027",
+      "second_source_url": "https://www.electrifying.com/blog/article/energy-price-cap-january-2027",
+      "as_of": "2026-12-22",
+      "valid_to": "2027-03-31",
+      "next_review": "2027-02-28",
+      "confidence": "high",
+      "prior_value": 24.5
+    },
+    "standing_charge_p_per_day": {
+      "value": 54.77,
+      "unit": "p/day",
+      "meaning": "Not used in the calculation. Recorded because solar does not reduce it.",
+      "source_url": "https://www.ofgem.gov.uk/publications/changes-energy-price-cap-between-1-january-and-31-march-2027",
+      "as_of": "2026-12-22",
+      "valid_to": "2027-03-31",
+      "next_review": "2027-02-28",
+      "confidence": "high"
+    }
+  },
+
+  "install_cost": {
+    "fixed_gbp": {
+      "value": 3000,
+      "meaning": "Fixed element of an installation: scaffolding, inverter, labour, commissioning.",
+      "prior_value": 2500
+    },
+    "per_panel_gbp": {
+      "value": 450,
+      "meaning": "Variable cost per panel installed.",
+      "prior_value": 350
+    },
+    "battery_5kwh_gbp": {
+      "value": 5000,
+      "meaning": "Added cost of a 5 kWh home battery.",
+      "prior_value": 4000
+    },
+    "battery_capacity_kwh": {
+      "value": 5
+    },
+    "calibration_note": "Fixed plus per panel values were calibrated to the installed cost guide ranges on the source page: 10 panels (about 4.0 kWp) 6,500 to 8,500 pounds against 7,500 from the model; 12 panels (about 4.8 kWp) 7,500 to 10,000 pounds against 8,400; a 3 kWp system 5,000 to 6,500 pounds against about 6,150. A 5 kWp system is guided at 8,000 to 10,000 pounds and the model gives about 7,950, so larger systems are slightly low. The battery figure sits inside the 4,000 to 5,500 pound range quoted for a small add on battery. This is a judgement call for the product owner to confirm.",
+    "source_url": "https://heatable.co.uk/solar/advice/solar-panel-costs",
+    "source_dated": "2026-12-03",
+    "as_of": "2026-12-22",
+    "next_review": "2027-03-01",
+    "confidence": "medium"
+  },
+
+  "vat_on_installation": {
+    "current_rate": 0.0,
+    "valid_to": "2027-03-31",
+    "rate_from_2027_04_01": 0.05,
+    "meaning": "Eligible solar panel and battery installations are zero rated for VAT until 31 March 2027, then 5% from 1 April 2027. The cost model above assumes the current 0% rate.",
+    "suggested_user_note": "Prices assume 0% VAT. VAT of 5% is due on installations from 1 April 2027, which would add about 5% to the cost.",
+    "source_url": "https://heatable.co.uk/solar/advice/solar-panel-costs",
+    "second_source_url": "https://heatable.co.uk/solar-advice/solar-panel-grants",
+    "as_of": "2026-12-22",
+    "next_review": "2027-03-01",
+    "confidence": "medium",
+    "caveat": "The two source pages agree on the dates. A third page says batteries have been zero rated since February 2024 and gives no end date, so check HMRC guidance on whether batteries follow the same end date."
+  },
+
+  "seg": {
+    "default_unknown_supplier_p_per_kwh": {
+      "value": 4.0,
+      "meaning": "Export rate used when the supplier is unknown. Most suppliers pay between 3p and 4.5p to anyone, so 4p is the typical open rate.",
+      "prior_value": 4.0
+    },
+    "input_min_p_per_kwh": {
+      "value": 1.0,
+      "meaning": "Lowest value the export rate field accepts. The previous app used 4.0, which blocked real rates such as 3p. Suppliers set their own rates and no guaranteed minimum price was found in any source checked."
+    },
+    "input_max_p_per_kwh": {
+      "value": 30.0
+    },
+    "supplier_rates_file": "suppliers.csv",
+    "as_of": "2026-12-22",
+    "next_review": "2027-02-01",
+    "confidence": "medium"
+  },
+
+  "model": {
+    "self_use_base": { "value": 0.45, "confidence": "model" },
+    "self_use_home_during_day_add": { "value": 0.10, "confidence": "model" },
+    "self_use_battery_add": { "value": 0.25, "confidence": "model" },
+    "self_use_cap": { "value": 0.90, "confidence": "model" },
+    "shading_factor": { "value": 0.90, "confidence": "model" },
+    "ev_usage_multiplier": { "low": 1.50, "medium": 1.60, "high": 1.70, "custom": 1.60, "confidence": "model" },
+    "usage_presets_kwh": { "low": 1800, "medium": 2700, "high": 4100, "confidence": "medium", "note": "Carried over from the Streamlit app. Not re checked against Ofgem typical consumption values in this refresh." },
+    "fallback_yield_kwh_per_kwp": { "value": 950 },
+    "note": "These are modelling assumptions carried over unchanged from the Streamlit app. They have not been validated against measured data and should be reviewed before the tool is promoted."
+  },
+
+  "incentives": {
+    "note": "Information only. Do not tell users they qualify for anything. Link to official gov.uk pages.",
+    "items": [
+      {
+        "name": "Warm Homes Plan, grants",
+        "summary": "Households on low incomes or in fuel poverty can apply for support that may cover solar panels and a battery. Eligibility thresholds were not published on the source page.",
+        "source_url": "https://www.which.co.uk/news/article/the-warm-homes-plan-explained-loans-for-green-tech-and-free-insulation-ap3y34T36XPc",
+        "source_dated": "2026-02-05",
+        "confidence": "low"
+      },
+      {
+        "name": "Warm Homes Plan, loans",
+        "summary": "Government backed low or zero interest loans for solar panels, batteries and heat pumps were announced for all homeowners. Details were due later in 2026 and had not been published on the source page.",
+        "source_url": "https://www.which.co.uk/news/article/the-warm-homes-plan-explained-loans-for-green-tech-and-free-insulation-ap3y34T36XPc",
+        "source_dated": "2026-02-05",
+        "confidence": "low"
+      },
+      {
+        "name": "ECO4",
+        "summary": "Reported to have run from April 2022 to March 2026, so probably closed.",
+        "source_url": "https://heatable.co.uk/solar-advice/solar-panel-grants",
+        "source_dated": "2026-09-16",
+        "confidence": "low"
+      }
+    ],
+    "next_review": "2027-01-15"
+  }
+}
