@@ -18,7 +18,7 @@ Researched 22 December 2026. Source of truth for the starting data is the Stream
 | Night rate input | Collected | Removed | The Streamlit app collected it but never used it in any calculation |
 | Region yields | 78 postcode areas | 121 areas | 43 areas were missing and fell back to 950. Added as banded estimates, flagged |
 
-The calculation itself is unchanged and matches `app.py`.
+The data refresh itself did not change the calculation. The one later change is the cap on solar used at home (decision 5).
 
 ## Corrections to things I said or generated earlier
 - I described the Warm Homes Plan loans as not yet available, using an article from February 2026. They opened in late October 2026. I also listed ECO4 as probably closed. It runs until 31 December 2026. Both are corrected in assumptions.json.
@@ -28,26 +28,26 @@ The calculation itself is unchanged and matches `app.py`.
 - My earlier SEG rates were 2024 figures and are out of date.
 
 ## Decisions for v0.1
-The v0.1 prompt follows the recommendation on each of these. Status is "recommended" until Jon confirms.
+Confirmed by Jon on 22 December 2026. The v0.1 prompt follows all five.
 
-| # | Decision | Recommendation (22 Dec 2026) | Status |
+| # | Decision | What we are doing | Status |
 |---|----------|------------------------------|--------|
-| 1 | Install cost model | Keep £3,000 plus £450 per panel, and £5,000 for the battery. Inside or within about £200 of the guide ranges for every default home type | Recommended |
-| 2 | Standard or premium SEG | Calculate with the standard customer rate. Show premium rates as a note only, because most need an installer or battery bundle | Recommended |
-| 3 | 43 banded region estimates | Use them for launch. The 950 fallback would be further out. The original 78 values have no recorded source either, so the app labels every yield a regional estimate. Check all 121 against PVGIS later, not just the 43 | Recommended |
-| 4 | Warm Homes Plan | Leave out of v0.1. The loans are now open, but they change no figure in the calculator, and promoting credit may bring FCA rules into play | Recommended |
-| 5 | Cap on solar used at home | Add the cap before launch (see below) | **Open. Changes the calculation, so it needs Jon's explicit yes** |
+| 1 | Install cost model | Keep £3,000 plus £450 per panel, and £5,000 for the battery. Inside or within about £200 of the guide ranges for every default home type | Confirmed |
+| 2 | Standard or premium SEG | Calculate with the standard customer rate. Show premium rates as a note only, because most need an installer or battery bundle | Confirmed |
+| 3 | 43 banded region estimates | Use them for launch. The 950 fallback would be further out. The original 78 values have no recorded source either, so the app labels every yield a regional estimate. Check all 121 against PVGIS later, not just the 43 | Confirmed |
+| 4 | Warm Homes Plan | Leave out of v0.1. The loans are now open, but they change no figure in the calculator, and promoting credit may bring FCA rules into play | Confirmed |
+| 5 | Cap on solar used at home | Solar used at home can never exceed annual usage (see below) | Confirmed. Changes the calculation |
 
 ### Decision 5: cap on solar used at home
-The calculation can credit a home with using more solar than the electricity it uses in a year. Example: acceptance test 2 with Low usage (1,800 kWh) credits 3,312 kWh of self use and shows an 11.2 year payback. Capped at 1,800 kWh, payback is 18.3 years.
+Without a cap, the calculation could credit a home with using more solar than the electricity it uses in a year. Example: acceptance test 2 with Low usage (1,800 kWh) credits 3,312 kWh of self use and shows an 11.2 year payback. Capped at 1,800 kWh, payback is 18.3 years.
 
-Proposed change:
+The calculation is now:
 ```
 self_use_kWh  = the lower of (generation x self_use_pct) and total annual usage
 savings       = self_use_kWh x day_rate / 100
 export_income = (generation - self_use_kWh) x seg_rate / 100
 ```
-The three acceptance tests give the same results with or without the cap. The legacy `app.py` has the same gap. The current prompt does not include the cap.
+Acceptance tests 1 to 3 give the same results with or without the cap. Test 4 checks the cap. The legacy `app.py` does not have it, so its results will differ from v0.1 for homes that reach the cap.
 
 ### Still to validate
 **Model assumptions** (45% base self use, +10% home in the day, +25% battery, 0.9 shading, EV multipliers) are carried over unvalidated. Worth testing against real households.

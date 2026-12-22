@@ -55,20 +55,23 @@ generation_kWh  = system_kWp x regional_yield x orientation_factor x shading_fac
 shading_factor  = shading factor from Assumptions if shading, else 1.0
 self_use_pct    = 0.45 + 0.10 if home during day + 0.25 if battery, maximum 0.90
                   (use the model values in Assumptions)
-savings         = generation x self_use_pct x day_rate / 100
-export_income   = generation x (1 - self_use_pct) x seg_rate / 100
+self_use_kWh    = the lower of (generation x self_use_pct) and total annual usage
+                  (total annual usage from Step 2, including the EV factor)
+savings         = self_use_kWh x day_rate / 100
+export_income   = (generation - self_use_kWh) x seg_rate / 100
 annual_benefit  = savings + export_income
 install_cost    = fixed + panels x per_panel + (battery cost if battery selected)
                   (values from Assumptions, install_cost section)
 payback_years   = install_cost / annual_benefit
 ```
+The self use percentage shown to users is self_use_kWh / generation, and the percentage sold back is the remainder. A home can never save on more electricity than it uses in a year.
 Do not round until the figure is displayed. Show pounds and kWh to the nearest whole number and payback to one decimal place.
 
 ## Design
 White background, near black text (#111111), orange (#F15A29) as the only accent colour, used for primary buttons, active states and the hero number. Playfair Display for headings and Inter for body text if available. Clean, minimal, no decoration. A progress indicator shows the four steps. Large tap targets on mobile.
 
 ## Acceptance tests
-All three use 460W panels, no EV and the default day rate of 32.69p.
+All four use 460W panels, no EV and the default day rate of 32.69p.
 
 1. Postcode SW1A 1AA (yield 1075), roof South-East, no shading, Medium usage, not home in the day, supplier Octopus Energy (12p), Semi-detached with 8 panels, no battery.
    Expect: system 3.68 kWp, generation 3,758 kWh, self use 45%, savings £553, export income £248, annual benefit £801, installation cost £6,600, payback 8.2 years.
@@ -76,6 +79,8 @@ All three use 460W panels, no EV and the default day rate of 32.69p.
    Expect: system 4.60 kWp, generation 4,140 kWh, self use 80%, savings £1,083, export income £33, annual benefit £1,116, installation cost £12,500, payback 11.2 years.
 3. Postcode AB10 1AA (yield 850), roof North-East, no shading, Medium usage, not home in the day, supplier Utilita (3p), Terrace with 7 panels, no battery.
    Expect: system 3.22 kWp, generation 1,916 kWh, self use 45%, savings £282, export income £32, annual benefit £313 (the exact total is £313.45, so it is £1 less than the two rounded parts added together), installation cost £6,150, payback 19.6 years.
+4. Same as test 2, but with Low usage (1,800 kWh). This checks the cap on solar used at home.
+   Expect: generation 4,140 kWh, solar used at home 1,800 kWh, self use 43%, savings £588, export income £94, annual benefit £682, installation cost £12,500, payback 18.3 years.
 
 Also check: an unknown postcode falls back to the fallback yield; changing the supplier updates the export rate; changing home type updates the default panel count; the results page shows a "last checked" date from the data.
 

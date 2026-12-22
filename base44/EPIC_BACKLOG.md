@@ -44,7 +44,7 @@ Done, Ready (spec ready to prompt), Next, Later, Idea.
 | # | EPIC | Status | Notes |
 |---|------|--------|-------|
 | 0 | Data refresh | Done (22 Dec 2026) | Current day rate, costs, VAT, SEG. See DATA_NOTES.md |
-| 1 | v0.1 core wizard | Ready | BASE44_V01_STARTER.md, revised 22 Dec 2026. The self use cap (DATA_NOTES.md, decision 5) is still open |
+| 1 | v0.1 core wizard | Ready | BASE44_V01_STARTER.md, revised 22 Dec 2026. Includes the cap on solar used at home (DATA_NOTES.md, decision 5) |
 | 2 | Region gap check | Next | 43 postcode areas use banded estimates and the other 78 have no recorded source. Check all 121 against PVGIS (see EPIC 12) |
 | 3 | Usability test round | Next | Test v0.1 with real homeowners before promoting. Tool to be decided |
 | 4 | 25 year return chart | Later | Add optional panel degradation and an energy price rise toggle |
