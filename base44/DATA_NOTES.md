@@ -18,20 +18,39 @@ Researched 22 December 2026. Source of truth for the starting data is the Stream
 | Night rate input | Collected | Removed | The Streamlit app collected it but never used it in any calculation |
 | Region yields | 78 postcode areas | 121 areas | 43 areas were missing and fell back to 950. Added as banded estimates, flagged |
 
-The calculation itself is unchanged and matches `app.py`.
+The data refresh itself did not change the calculation. The one later change is the cap on solar used at home (decision 5).
 
 ## Corrections to things I said or generated earlier
+- I described the Warm Homes Plan loans as not yet available, using an article from February 2026. They opened in late October 2026. I also listed ECO4 as probably closed. It runs until 31 December 2026. Both are corrected in assumptions.json.
 - I said the SEG has a guaranteed minimum of 4p. I found no minimum in any source, and suppliers pay as little as 1p to 3p. The same wrong claim sits in code comments in the legacy `app.py` (it describes 4p as the "minimum guaranteed" rate). The default for unknown suppliers stays at 4p because it is typical, not because it is a floor.
 - My earlier region table treated the SW postcode area as Cornwall. SW is south west London. Your repo file has it right, and I have used your file.
 - My earlier home type panel counts and region yields were my own approximations (for example 10 panels for a semi). Your repo values (8 panels for a semi, yields banded 850 to 1100) are internally consistent with your typical kWp column, so I have used those.
 - My earlier SEG rates were 2024 figures and are out of date.
 
-## Open decisions for Jon
-1. **Cost model.** £3,000 plus £450 per panel is my calibration to the guide ranges. Larger systems (about 5 kWp) come out slightly low. Confirm or adjust.
-2. **Standard versus premium SEG.** The calculator uses the standard customer rate. Premium rates (up to 25p) need an installer and battery bundle, so they appear as a note only. Confirm this treatment.
-3. **Region estimates.** The 43 added postcode areas use the banding of neighbouring areas in your file, not measured data. They are marked `banded_estimate_unverified`. Approve them for launch or hold them until the PVGIS check.
-4. **Incentives.** Information on the Warm Homes Plan is low confidence. Decide whether v0.1 mentions it at all (suggestion: not yet).
-5. **Model assumptions** (45% base self use, +10% home in the day, +25% battery, 0.9 shading, EV multipliers) are carried over unvalidated. Worth testing against real households.
+## Decisions for v0.1
+Confirmed by Jon on 22 December 2026. The v0.1 prompt follows all five.
+
+| # | Decision | What we are doing | Status |
+|---|----------|------------------------------|--------|
+| 1 | Install cost model | Keep £3,000 plus £450 per panel, and £5,000 for the battery. Inside or within about £200 of the guide ranges for every default home type | Confirmed |
+| 2 | Standard or premium SEG | Calculate with the standard customer rate. Show premium rates as a note only, because most need an installer or battery bundle | Confirmed |
+| 3 | 43 banded region estimates | Use them for launch. The 950 fallback would be further out. The original 78 values have no recorded source either, so the app labels every yield a regional estimate. Check all 121 against PVGIS later, not just the 43 | Confirmed |
+| 4 | Warm Homes Plan | Leave out of v0.1. The loans are now open, but they change no figure in the calculator, and promoting credit may bring FCA rules into play | Confirmed |
+| 5 | Cap on solar used at home | Solar used at home can never exceed annual usage (see below) | Confirmed. Changes the calculation |
+
+### Decision 5: cap on solar used at home
+Without a cap, the calculation could credit a home with using more solar than the electricity it uses in a year. Example: acceptance test 2 with Low usage (1,800 kWh) credits 3,312 kWh of self use and shows an 11.2 year payback. Capped at 1,800 kWh, payback is 18.3 years.
+
+The calculation is now:
+```
+self_use_kWh  = the lower of (generation x self_use_pct) and total annual usage
+savings       = self_use_kWh x day_rate / 100
+export_income = (generation - self_use_kWh) x seg_rate / 100
+```
+Acceptance tests 1 to 3 give the same results with or without the cap. Test 4 checks the cap. The legacy `app.py` does not have it, so its results will differ from v0.1 for homes that reach the cap.
+
+### Still to validate
+**Model assumptions** (45% base self use, +10% home in the day, +25% battery, 0.9 shading, EV multipliers) are carried over unvalidated. Worth testing against real households.
 
 ## Conflicts between sources
 | Item | Source A | Source B | Used |
@@ -41,7 +60,7 @@ The calculation itself is unchanged and matches `app.py`.
 | Good Energy Solar Savings | 15p (Which?) | 12p (Heatable) | 12p |
 | Octopus Intelligent Octopus Flux | 23p (Which?) | Time of use, no fixed rate (Heatable) | 23p as the premium note, medium confidence |
 | Installed cost for 4 kWp | £6,500 to £8,000 in one table | £6,500 to £8,500 elsewhere on the same page | Model calibrated to the wider range |
-| Battery VAT | 0% until 31 Mar 2027 (cost guide) | 0% since Feb 2024, no end date given (another guide) | Treated as ending 31 Mar 2027. Check HMRC |
+| Battery VAT | 0% until 31 Mar 2027 (cost guide) | 0% since Feb 2024, no end date given (another guide) | Resolved. HMRC confirms 0% ends 31 Mar 2027 for batteries too |
 
 ## Not verified in this refresh
 - Ofgem typical consumption values behind the 1,800 / 2,700 / 4,100 kWh presets
@@ -57,4 +76,9 @@ The calculation itself is unchanged and matches `app.py`.
 - Heatable, solar panel costs, 3 December 2026: https://heatable.co.uk/solar/advice/solar-panel-costs
 - Heatable, grants and incentives, 16 September 2026: https://heatable.co.uk/solar-advice/solar-panel-grants
 - Which?, Warm Homes Plan explained, 5 February 2026: https://www.which.co.uk/news/article/the-warm-homes-plan-explained-loans-for-green-tech-and-free-insulation-ap3y34T36XPc
+- HMRC, VAT Notice 708/6: https://www.gov.uk/guidance/vat-on-energy-saving-materials-and-heating-equipment-notice-7086
+- HMRC, VAT rates and dates by material, including batteries: https://www.gov.uk/hmrc-internal-manuals/vat-energy-saving-materials-and-grant-funded-heating-supplies/vensav2083
+- GOV.UK, Warm Homes Loan Scheme: https://www.gov.uk/warm-homes-loan-scheme/overview
+- GOV.UK, Warm Homes: Local Grant: https://www.gov.uk/apply-warm-homes-local-grant
+- Ofgem, Energy Company Obligation: https://www.ofgem.gov.uk/environmental-and-social-schemes/energy-company-obligation-eco
 - The Eco Experts, battery VAT: https://www.theecoexperts.co.uk/solar-panels/new-vat-cut-on-solar-batteries-uk

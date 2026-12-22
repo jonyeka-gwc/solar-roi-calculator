@@ -67,12 +67,12 @@
     "rate_from_2027_04_01": 0.05,
     "meaning": "Eligible solar panel and battery installations are zero rated for VAT until 31 March 2027, then 5% from 1 April 2027. The cost model above assumes the current 0% rate.",
     "suggested_user_note": "Prices assume 0% VAT. VAT of 5% is due on installations from 1 April 2027, which would add about 5% to the cost.",
-    "source_url": "https://heatable.co.uk/solar/advice/solar-panel-costs",
-    "second_source_url": "https://heatable.co.uk/solar-advice/solar-panel-grants",
+    "source_url": "https://www.gov.uk/guidance/vat-on-energy-saving-materials-and-heating-equipment-notice-7086",
+    "second_source_url": "https://www.gov.uk/hmrc-internal-manuals/vat-energy-saving-materials-and-grant-funded-heating-supplies/vensav2083",
     "as_of": "2026-12-22",
     "next_review": "2027-03-01",
-    "confidence": "medium",
-    "caveat": "The two source pages agree on the dates. A third page says batteries have been zero rated since February 2024 and gives no end date, so check HMRC guidance on whether batteries follow the same end date."
+    "confidence": "high",
+    "caveat": "HMRC confirms that batteries follow the same end date as solar panels: zero rated from 1 February 2024 to 31 March 2027, then the reduced rate."
   },
 
   "seg": {
@@ -107,28 +107,29 @@
   },
 
   "incentives": {
-    "note": "Information only. Do not tell users they qualify for anything. Link to official gov.uk pages.",
+    "note": "Information only. Do not tell users they qualify for anything. Link to official gov.uk pages. Not loaded into the app in v0.1. Reserved for EPIC 14. Check whether FCA financial promotion rules apply before mentioning loans to users.",
     "items": [
       {
-        "name": "Warm Homes Plan, grants",
-        "summary": "Households on low incomes or in fuel poverty can apply for support that may cover solar panels and a battery. Eligibility thresholds were not published on the source page.",
-        "source_url": "https://www.which.co.uk/news/article/the-warm-homes-plan-explained-loans-for-green-tech-and-free-insulation-ap3y34T36XPc",
-        "source_dated": "2026-02-05",
-        "confidence": "low"
+        "name": "Warm Homes Loan Scheme",
+        "summary": "Open since late October 2026. Government supported loans from approved lenders for home improvements including solar panels and battery storage. The property must be residential, in the UK and owned by the applicant. Applications go to a lender, not the government, and lenders run credit and affordability checks. Loan cap of 15,000 pounds for solar panels and 15,000 pounds for a battery.",
+        "source_url": "https://www.gov.uk/warm-homes-loan-scheme/overview",
+        "second_source_url": "https://assets.publishing.service.gov.uk/media/6aabe96a2f29b3888481865c/warm-homes-loan-scheme-scheme-rules-sept-2026.pdf",
+        "as_of": "2026-12-22",
+        "confidence": "high"
       },
       {
-        "name": "Warm Homes Plan, loans",
-        "summary": "Government backed low or zero interest loans for solar panels, batteries and heat pumps were announced for all homeowners. Details were due later in 2026 and had not been published on the source page.",
-        "source_url": "https://www.which.co.uk/news/article/the-warm-homes-plan-explained-loans-for-green-tech-and-free-insulation-ap3y34T36XPc",
-        "source_dated": "2026-02-05",
-        "confidence": "low"
+        "name": "Warm Homes: Local Grant",
+        "summary": "England only, arranged through local councils where funding is available. May cover solar panels. Household income must usually be 36,000 pounds a year or less, with other routes through certain benefits or postcode areas.",
+        "source_url": "https://www.gov.uk/apply-warm-homes-local-grant",
+        "as_of": "2026-12-22",
+        "confidence": "high"
       },
       {
         "name": "ECO4",
-        "summary": "Reported to have run from April 2022 to March 2026, so probably closed.",
-        "source_url": "https://heatable.co.uk/solar-advice/solar-panel-grants",
-        "source_dated": "2026-09-16",
-        "confidence": "low"
+        "summary": "Extended by nine months and closes on 31 December 2026. Remove this record at the next review.",
+        "source_url": "https://www.ofgem.gov.uk/environmental-and-social-schemes/energy-company-obligation-eco",
+        "as_of": "2026-12-22",
+        "confidence": "high"
       }
     ],
     "next_review": "2027-01-15"

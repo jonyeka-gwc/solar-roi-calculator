@@ -41,8 +41,9 @@ White background, near black text (#111111), one accent colour: orange (#F15A29)
 system_kWp      = panels x wattage / 1000
 generation_kWh  = system_kWp x regional_yield x orientation_factor x shading_factor
 self_use_pct    = 0.45 + 0.10 (home during day) + 0.25 (battery), capped at 0.90
-savings         = generation x self_use_pct x day_rate / 100
-export_income   = generation x (1 - self_use_pct) x seg_rate / 100
+self_use_kWh    = lower of (generation x self_use_pct) and total annual usage
+savings         = self_use_kWh x day_rate / 100
+export_income   = (generation - self_use_kWh) x seg_rate / 100
 annual_benefit  = savings + export_income
 install_cost    = fixed + panels x per_panel + battery (if selected)
 payback_years   = install_cost / annual_benefit
@@ -67,4 +68,4 @@ If EV charging is selected, base usage is multiplied by the factor in assumption
 |---------|--------|------|
 | Streamlit (legacy) | Live in repo | Original single page app, 80+ iterations |
 | Data refresh | Done 22 Dec 2026 | EPIC 0. Current day rate, costs, VAT, SEG rates. See DATA_NOTES.md |
-| v0.1 Base44 | Not started | Core four step calculator |
+| v0.1 Base44 | Prompt ready 22 Dec 2026, not yet built | Core four step calculator |
